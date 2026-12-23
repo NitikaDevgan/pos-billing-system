@@ -1,0 +1,29 @@
+# Render Blueprint: one web service that runs the API and serves the frontend.
+services:
+  - type: web
+    name: chai-on-loop-pos
+    runtime: node
+    plan: free
+    region: singapore
+    # --include=dev is needed because NODE_ENV=production would otherwise skip the build tools.
+    buildCommand: >-
+      cd frontend && npm ci --include=dev && npm run build &&
+      cd ../backend && npm ci --include=dev && npx prisma generate && npm run build
+    startCommand: cd backend && npx prisma migrate deploy && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: VITE_API_BASE_URL
+        value: /api/v1
+      - key: JWT_SECRET
+        generateValue: true
+      # Render asks for these three when the Blueprint is created. Never commit them.
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
