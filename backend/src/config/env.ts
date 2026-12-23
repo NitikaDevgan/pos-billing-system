@@ -11,7 +11,11 @@ const envSchema = z.object({
   ADMIN_EMAIL: z.string().email().optional(),
   ADMIN_PASSWORD: z.string().min(8, 'ADMIN_PASSWORD must be at least 8 characters').optional(),
 });
-const parsed = envSchema.parse(process.env);
+const parsed = envSchema.parse({
+  ...process.env,
+  // Render sets RENDER_EXTERNAL_URL to the public address of the app.
+  FRONTEND_URL: process.env.FRONTEND_URL ?? process.env.RENDER_EXTERNAL_URL,
+});
 const isProduction = parsed.NODE_ENV === 'production';
 if (isProduction && !parsed.JWT_SECRET) throw new Error('JWT_SECRET is required in production.');
 
