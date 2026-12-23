@@ -15,6 +15,8 @@ interface PaymentModalProps {
   isOpen: boolean;
   items: CartItem[];
   total: number;
+  /** Shop GSTIN printed on the bill; blank to omit. */
+  gstin: string;
   /** Called as soon as the server has saved the order, so the cart can be cleared. */
   onPaid: (order: Order) => void;
   onClose: () => void;
@@ -23,7 +25,7 @@ interface PaymentModalProps {
 const methodIcons: Record<PaymentMethod, string> = { CASH: '💵', UPI: '📱', CARD: '💳' };
 const methods = Object.keys(paymentMethodLabels) as PaymentMethod[];
 
-export function PaymentModal({ isOpen, items, total, onPaid, onClose }: PaymentModalProps) {
+export function PaymentModal({ isOpen, items, total, gstin, onPaid, onClose }: PaymentModalProps) {
   const [method, setMethod] = useState<PaymentMethod>('CASH');
   const [cashReceived, setCashReceived] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -83,12 +85,12 @@ export function PaymentModal({ isOpen, items, total, onPaid, onClose }: PaymentM
             )}
           </div>
           {error && <p className="admin-error" role="alert">{error}</p>}
-          <div className="payment__receipt-preview"><Receipt order={order} /></div>
+          <div className="payment__receipt-preview"><Receipt order={order} gstin={gstin} /></div>
           <div className="admin-form__actions">
             <Button variant="secondary" onClick={handleClose}>New order</Button>
             <Button autoFocus onClick={handlePrint}>🖨 Print bill</Button>
           </div>
-          <ReceiptPrintArea order={order} />
+          <ReceiptPrintArea order={order} gstin={gstin} />
         </div>
       ) : (
         <form className="payment admin-form" onSubmit={handleConfirm} noValidate>

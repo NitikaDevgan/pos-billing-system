@@ -39,10 +39,18 @@ export function getCartTotal(items: CartItem[]): number {
   return items.reduce((total, item) => total + item.price * item.quantity, 0);
 }
 
+/** GST on top of the subtotal, rounded to paise — mirrors the server's calculation. */
+export function getGstAmount(subtotal: number, gstRate: number): number {
+  return Math.round(subtotal * gstRate) / 100;
+}
+
 export function formatCurrency(amount: number): string {
+  // Whole rupees normally; paise only appear once GST makes the amount fractional.
+  const fractionDigits = Number.isInteger(amount) ? 0 : 2;
   return new Intl.NumberFormat('en-IN', {
     style: 'currency',
     currency: 'INR',
-    maximumFractionDigits: 0,
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
   }).format(amount);
 }

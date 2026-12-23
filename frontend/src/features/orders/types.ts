@@ -16,6 +16,9 @@ export interface Order {
   id: string;
   billNumber: number;
   subtotal: string;
+  /** GST % applied to this bill, e.g. "5.00". */
+  gstRate: string;
+  gstAmount: string;
   total: string;
   paymentMethod: PaymentMethod;
   amountReceived: string | null;

@@ -4,6 +4,7 @@ import { useAuth } from '../features/auth/AuthContext';
 const navItems = [
   { to: '/admin/products', label: 'Products' },
   { to: '/admin/categories', label: 'Categories' },
+  { to: '/admin/settings', label: 'GST Settings' },
 ];
 
 export function AdminLayout() {

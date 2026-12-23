@@ -6,6 +6,7 @@ import { LoginPage } from '../features/auth/pages/LoginPage';
 import { CategoryManagementPage } from '../features/categories/pages/CategoryManagementPage';
 import { POSPage } from '../features/pos/pages/POSPage';
 import { ProductManagementPage } from '../features/products/pages/ProductManagementPage';
+import { SettingsPage } from '../features/settings/pages/SettingsPage';
 
 export const router = createBrowserRouter([
   {
@@ -21,6 +22,7 @@ export const router = createBrowserRouter([
           { index: true, element: <Navigate to="products" replace /> },
           { path: 'categories', element: <CategoryManagementPage /> },
           { path: 'products', element: <ProductManagementPage /> },
+          { path: 'settings', element: <SettingsPage /> },
         ],
       },
     ],

@@ -1,5 +1,6 @@
 import { Prisma } from '@prisma/client';
 import { AppError } from '../../shared/errors/AppError.js';
+import { settingRepository } from '../settings/setting.repository.js';
 import { orderRepository } from './order.repository.js';
 import type { OrderInput } from './order.validator.js';
 
@@ -20,7 +21,10 @@ export const orderService = {
     });
 
     const subtotal = lines.reduce((sum, line) => sum.add(line.lineTotal), new Prisma.Decimal(0));
-    const total = subtotal; // Taxes / discounts slot in here later.
+    // Menu prices exclude GST; the admin-set rate is added on top and frozen onto the bill.
+    const { gstRate } = await settingRepository.get();
+    const gstAmount = subtotal.mul(gstRate).div(100).toDecimalPlaces(2);
+    const total = subtotal.add(gstAmount);
 
     let cash: { amountReceived: Prisma.Decimal; changeDue: Prisma.Decimal } | undefined;
     if (paymentMethod === 'CASH') {
@@ -30,7 +34,7 @@ export const orderService = {
       cash = { amountReceived: received, changeDue: received.sub(total) };
     }
 
-    return orderRepository.create({ subtotal, total, paymentMethod, ...cash, items: { create: lines } });
+    return orderRepository.create({ subtotal, gstRate, gstAmount, total, paymentMethod, ...cash, items: { create: lines } });
   },
   async getById(id: string) {
     const order = await orderRepository.findById(id);

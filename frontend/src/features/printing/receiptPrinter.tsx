@@ -19,6 +19,6 @@ const browserPrinter: ReceiptPrinter = {
 export const receiptPrinter: ReceiptPrinter = browserPrinter;
 
 /** Off-screen copy of the receipt that only becomes visible when the page is printed. */
-export function ReceiptPrintArea({ order }: { order: Order }) {
-  return createPortal(<div className="print-area"><Receipt order={order} /></div>, document.body);
+export function ReceiptPrintArea({ order, gstin }: { order: Order; gstin?: string }) {
+  return createPortal(<div className="print-area"><Receipt order={order} gstin={gstin} /></div>, document.body);
 }

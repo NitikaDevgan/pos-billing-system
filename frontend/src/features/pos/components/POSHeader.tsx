@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { storeInfo } from '../../../config/store';
 
 export function POSHeader() {
   const [currentTime, setCurrentTime] = useState(() => new Date());
@@ -13,7 +14,7 @@ export function POSHeader() {
     <header className="pos-header">
       <div>
         <p className="pos-header__eyebrow">Counter workspace</p>
-        <h1>CAFÉ POS &amp; BILLING</h1>
+        <h1>{storeInfo.name}</h1>
       </div>
       <div className="pos-header__meta">
         <Link className="pos-header__admin-link" to="/admin">Manage menu</Link>

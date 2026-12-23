@@ -8,11 +8,15 @@ interface ProductCardProps {
 
 // Categories are admin-defined now, so unknown names fall back to a generic icon.
 const categoryIcons: Record<string, string> = {
-  Tea: '☕',
-  Snacks: '🥯',
-  Sandwiches: '🥪',
-  Fries: '🍟',
-  Drinks: '🥤',
+  Chai: '🍵',
+  Coffee: '☕',
+  'Iced Tea': '🧋',
+  // Not on the menu for now.
+  // Tea: '☕',
+  // Snacks: '🥯',
+  // Sandwiches: '🥪',
+  // Fries: '🍟',
+  // Drinks: '🥤',
 };
 
 export function ProductCard({ product, onAddProduct }: ProductCardProps) {

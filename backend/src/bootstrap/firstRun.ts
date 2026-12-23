@@ -3,28 +3,55 @@ import { prisma } from '../config/database.js';
 import { env } from '../config/env.js';
 import { logger } from '../config/logger.js';
 
-// The original counter menu. Inserted by name only when missing, so admin edits are never overwritten.
+// Each iced tea flavour is sold in three sizes; every size is its own product so it can be priced separately.
+const icedTeaFlavours = ['Vanilla', 'Black Currant', 'Orange', 'Green Lemon', 'Peach Passion', 'Lemon Ginger'];
+const icedTeaSizes = [
+  { label: 'S', price: 60 },
+  { label: 'M', price: 80 },
+  { label: 'L', price: 100 },
+];
+
+// Doodh Paati / Chai on Loop counter menu. Inserted by name only when missing, so admin edits are never overwritten.
+// Prices are placeholders — set the real ones from Admin → Products.
 export const starterMenu: Record<string, { name: string; price: number; isActive?: boolean }[]> = {
-  Tea: [
-    { name: 'Masala Tea', price: 30 },
-    { name: 'Ginger Tea', price: 35 },
-    { name: 'Elaichi Tea', price: 35 },
-    { name: 'Lemon Tea', price: 30 },
-    { name: 'Green Tea', price: 40, isActive: false },
+  Chai: [
+    { name: 'Ginger Chai', price: 30 },
+    { name: 'Elaichi Chai', price: 30 },
+    { name: 'Rose Chai', price: 40 },
+    { name: 'Ginger Elaichi Chai', price: 35 },
+    { name: 'Chocolate Chai', price: 45 },
+    { name: 'Kesar Chai', price: 50 },
   ],
-  Snacks: [{ name: 'Bun Maska', price: 50 }],
-  Sandwiches: [
-    { name: 'Veg Sandwich', price: 80 },
-    { name: 'Cheese Sandwich', price: 100 },
+  Coffee: [
+    { name: 'Plain Coffee', price: 50 },
+    { name: 'Vanilla Coffee', price: 70 },
+    { name: 'Caramel Coffee', price: 70 },
+    { name: 'Hazelnut Coffee', price: 70 },
   ],
-  Fries: [
-    { name: 'French Fries', price: 70 },
-    { name: 'Peri Peri Fries', price: 80 },
-  ],
-  Drinks: [
-    { name: 'Cold Coffee', price: 90 },
-    { name: 'Lemonade', price: 50 },
-  ],
+  'Iced Tea': icedTeaFlavours.flatMap((flavour) =>
+    icedTeaSizes.map((size) => ({ name: `${flavour} Iced Tea (${size.label})`, price: size.price })),
+  ),
+  // Not on the menu for now — uncomment to bring these categories back.
+  // Tea: [
+  //   { name: 'Masala Tea', price: 30 },
+  //   { name: 'Ginger Tea', price: 35 },
+  //   { name: 'Elaichi Tea', price: 35 },
+  //   { name: 'Lemon Tea', price: 30 },
+  //   { name: 'Green Tea', price: 40, isActive: false },
+  // ],
+  // Snacks: [{ name: 'Bun Maska', price: 50 }],
+  // Sandwiches: [
+  //   { name: 'Veg Sandwich', price: 80 },
+  //   { name: 'Cheese Sandwich', price: 100 },
+  // ],
+  // Fries: [
+  //   { name: 'French Fries', price: 70 },
+  //   { name: 'Peri Peri Fries', price: 80 },
+  // ],
+  // Drinks: [
+  //   { name: 'Cold Coffee', price: 90 },
+  //   { name: 'Lemonade', price: 50 },
+  // ],
 };
 
 export async function addMissingStarterMenu() {

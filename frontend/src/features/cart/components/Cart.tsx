@@ -5,6 +5,9 @@ import { CartSummary } from "./CartSummary";
 interface CartProps {
   items: CartItemType[];
   subtotal: number;
+  gstRate: number;
+  gstAmount: number;
+  total: number;
   onIncrease: (productId: string) => void;
   onDecrease: (productId: string) => void;
   onRemove: (productId: string) => void;
@@ -15,6 +18,9 @@ interface CartProps {
 export function Cart({
   items,
   subtotal,
+  gstRate,
+  gstAmount,
+  total,
   onIncrease,
   onDecrease,
   onRemove,
@@ -57,7 +63,7 @@ export function Cart({
           ))}
         </ul>
       )}
-      <CartSummary subtotal={subtotal} isEmpty={isEmpty} onPay={onPay} />
+      <CartSummary subtotal={subtotal} gstRate={gstRate} gstAmount={gstAmount} total={total} isEmpty={isEmpty} onPay={onPay} />
     </aside>
   );
 }

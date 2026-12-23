@@ -56,6 +56,9 @@ model Order {
   billNumber     Int           @unique @default(autoincrement())
   subtotal       Decimal       @db.Decimal(10, 2)
   total          Decimal       @db.Decimal(10, 2)
+  /// GST % in force when the bill was made (copied so old bills stay correct after the admin changes it).
+  gstRate        Decimal       @default(0) @db.Decimal(5, 2)
+  gstAmount      Decimal       @default(0) @db.Decimal(10, 2)
   paymentMethod  PaymentMethod
   /// Cash handed over by the customer; null for UPI / card.
   amountReceived Decimal?      @db.Decimal(10, 2)
@@ -64,6 +67,15 @@ model Order {
   createdAt      DateTime      @default(now())
 
   @@index([createdAt])
+}
+
+/// Single-row table (id = 1) of admin-editable shop settings.
+model Setting {
+  id        Int      @id @default(1)
+  /// GST % added on top of menu prices. Split equally into CGST + SGST on the bill.
+  gstRate   Decimal  @default(5) @db.Decimal(5, 2)
+  gstin     String   @default("")
+  updatedAt DateTime @updatedAt
 }
 
 /// Name and price are copied at sale time so old bills stay correct after menu edits or deletes.

@@ -566,3 +566,5 @@ a.button { display: inline-flex; align-items: center; min-height: 2.75rem; text-
   .admin-sidebar__logout { width: auto; }
   .admin-content { padding: var(--space-4); overflow-x: auto; }
 }
+
+.settings-form { max-width: 28rem; }
