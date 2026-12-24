@@ -19,12 +19,14 @@ export function POSPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [settings, setSettings] = useState<Settings>();
   const [isLoading, setIsLoading] = useState(true);
+  const [isSlow, setIsSlow] = useState(false);
   const [error, setError] = useState<string>();
   const [selectedCategoryId, setSelectedCategoryId] = useState(ALL_CATEGORIES);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isPaying, setIsPaying] = useState(false);
 
   useEffect(() => {
+    const slowTimer = setTimeout(() => setIsSlow(true), 4000);
     Promise.all([categoryApi.list(), productApi.list(), settingsApi.get()])
       .then(([categoryList, productList, loadedSettings]) => {
         // Inactive categories (and their products) are hidden from the counter entirely.
@@ -35,7 +37,8 @@ export function POSPage() {
         setSettings(loadedSettings);
       })
       .catch((loadError) => setError(getErrorMessage(loadError)))
-      .finally(() => setIsLoading(false));
+      .finally(() => { clearTimeout(slowTimer); setIsLoading(false); });
+    return () => clearTimeout(slowTimer);
   }, []);
 
   const visibleProducts = useMemo(() => selectedCategoryId === ALL_CATEGORIES ? products : products.filter((product) => product.categoryId === selectedCategoryId), [products, selectedCategoryId]);
@@ -48,7 +51,7 @@ export function POSPage() {
   const handlePay = () => { if (cartItems.length > 0) setIsPaying(true); };
 
   const menu = isLoading
-    ? <p className="pos-message">Loading menu…</p>
+    ? <p className="pos-message">{isSlow ? 'Starting the server… this can take a minute or two.' : 'Loading menu…'}</p>
     : error
       ? <p className="pos-message admin-error" role="alert">Couldn't load the menu: {error}</p>
       : <ProductGrid products={visibleProducts} onAddProduct={handleAddProduct} />;
