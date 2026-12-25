@@ -5,7 +5,6 @@ import { getErrorMessage } from '../../../services/apiClient';
 import { settingsApi } from '../settingsApi';
 
 export function SettingsPage() {
-  const [gstRate, setGstRate] = useState('');
   const [gstin, setGstin] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -14,26 +13,23 @@ export function SettingsPage() {
 
   useEffect(() => {
     settingsApi.get()
-      .then((settings) => { setGstRate(String(Number(settings.gstRate))); setGstin(settings.gstin); })
+      .then((settings) => setGstin(settings.gstin))
       .catch((loadError) => setError(getErrorMessage(loadError)))
       .finally(() => setIsLoading(false));
   }, []);
 
-  const rate = Number(gstRate);
-  const rateError = gstRate.trim() === '' || !Number.isFinite(rate) || rate < 0 || rate > 28 ? 'Enter a GST % between 0 and 28.' : undefined;
   const gstinError = gstin.trim() !== '' && !/^[0-9A-Za-z]{15}$/.test(gstin.trim()) ? 'GSTIN is 15 letters/digits, or leave it blank.' : undefined;
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
-    if (rateError || gstinError) return;
+    if (gstinError) return;
     setIsSubmitting(true);
     setError(undefined);
     setSavedMessage(undefined);
     try {
-      const saved = await settingsApi.update({ gstRate: rate, gstin: gstin.trim() });
-      setGstRate(String(Number(saved.gstRate)));
+      const saved = await settingsApi.update({ gstin: gstin.trim() });
       setGstin(saved.gstin);
-      setSavedMessage('Saved. New bills will use this GST rate.');
+      setSavedMessage('Saved. New bills will show this GSTIN.');
     } catch (submitError) {
       setError(getErrorMessage(submitError));
     } finally {
@@ -44,25 +40,11 @@ export function SettingsPage() {
   return (
     <section className="admin-page">
       <div className="admin-page__heading">
-        <div>
-          <p className="panel-label">Billing</p>
-          <h1>GST Settings</h1>
-        </div>
+        <h1>Bill settings</h1>
       </div>
       {error && <p className="admin-error" role="alert">{error}</p>}
       {isLoading ? <p>Loading settings…</p> : (
         <form className="admin-form settings-form" onSubmit={handleSubmit} noValidate>
-          <Input
-            label="GST rate (%)"
-            type="number"
-            inputMode="decimal"
-            min={0}
-            max={28}
-            step="0.01"
-            value={gstRate}
-            error={rateError}
-            onChange={(event) => { setGstRate(event.target.value); setSavedMessage(undefined); }}
-          />
           <Input
             label="GSTIN (printed on the bill)"
             value={gstin}
@@ -70,10 +52,10 @@ export function SettingsPage() {
             error={gstinError}
             onChange={(event) => { setGstin(event.target.value.toUpperCase()); setSavedMessage(undefined); }}
           />
-          <p className="payment__hint">Menu prices exclude GST. The rate is added on top of the subtotal and shown on the bill as CGST + SGST (half each). Set it to 0 to stop charging GST.</p>
+          <p className="payment__hint">Leave blank to keep it off the bill. No GST is added to menu prices.</p>
           {savedMessage && <p role="status">{savedMessage}</p>}
           <div className="admin-form__actions">
-            <Button type="submit" disabled={isSubmitting || Boolean(rateError || gstinError)}>{isSubmitting ? 'Saving…' : 'Save'}</Button>
+            <Button type="submit" disabled={isSubmitting || Boolean(gstinError)}>{isSubmitting ? 'Saving…' : 'Save'}</Button>
           </div>
         </form>
       )}

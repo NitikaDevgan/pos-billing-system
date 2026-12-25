@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { Brand } from '../../../components/Brand/Brand';
 import { Button } from '../../../components/Button/Button';
 import { Input } from '../../../components/Input/Input';
 import { getErrorMessage } from '../../../services/apiClient';
@@ -36,9 +37,9 @@ export function LoginPage() {
   return (
     <section className="auth-page">
       <form className="auth-card admin-form" onSubmit={handleSubmit} noValidate>
+        <Brand size="large" />
         <div>
-          <p className="panel-label">Admin</p>
-          <h1>Sign in</h1>
+          <h1>Admin sign in</h1>
         </div>
         {error && <p className="admin-error" role="alert">{error}</p>}
         <Input label="Email" type="email" autoComplete="username" autoFocus value={email} onChange={(event) => setEmail(event.target.value)} />

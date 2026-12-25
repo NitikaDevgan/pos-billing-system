@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { storeInfo } from '../../../config/store';
+import { Brand, BambooSprig } from '../../../components/Brand/Brand';
 
 export function POSHeader() {
   const [currentTime, setCurrentTime] = useState(() => new Date());
@@ -12,10 +12,8 @@ export function POSHeader() {
 
   return (
     <header className="pos-header">
-      <div>
-        <p className="pos-header__eyebrow">Counter workspace</p>
-        <h1>{storeInfo.name}</h1>
-      </div>
+      <BambooSprig className="pos-header__bamboo pos-header__bamboo--left" />
+      <h1 className="pos-header__title"><Brand /></h1>
       <div className="pos-header__meta">
         <Link className="pos-header__admin-link" to="/admin">Manage menu</Link>
         <span className="status-pill"><span aria-hidden="true" />Online</span>
@@ -23,6 +21,7 @@ export function POSHeader() {
           {currentTime.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}
         </time>
       </div>
+      <BambooSprig className="pos-header__bamboo pos-header__bamboo--right" />
     </header>
   );
 }

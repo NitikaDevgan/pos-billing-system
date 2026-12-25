@@ -72,8 +72,7 @@ model Order {
 /// Single-row table (id = 1) of admin-editable shop settings.
 model Setting {
   id        Int      @id @default(1)
-  /// GST % added on top of menu prices. Split equally into CGST + SGST on the bill.
-  gstRate   Decimal  @default(5) @db.Decimal(5, 2)
+  /// Printed on the bill. GST is not charged on top of menu prices.
   gstin     String   @default("")
   updatedAt DateTime @updatedAt
 }

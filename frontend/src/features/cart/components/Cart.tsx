@@ -1,12 +1,10 @@
 import type { CartItem as CartItemType } from "../types";
 import { CartItem } from "./CartItem";
 import { CartSummary } from "./CartSummary";
+import { MenuIcon } from "../../pos/components/MenuIcon";
 
 interface CartProps {
   items: CartItemType[];
-  subtotal: number;
-  gstRate: number;
-  gstAmount: number;
   total: number;
   onIncrease: (productId: string) => void;
   onDecrease: (productId: string) => void;
@@ -17,9 +15,6 @@ interface CartProps {
 
 export function Cart({
   items,
-  subtotal,
-  gstRate,
-  gstAmount,
   total,
   onIncrease,
   onDecrease,
@@ -31,22 +26,19 @@ export function Cart({
   return (
     <aside className="cart-panel" aria-label="Current order">
       <div className="cart-panel__heading">
-        <div>
-          <p className="panel-label">Order</p>
-          <h2>Current Order</h2>
-        </div>
+        <h2>Current order</h2>
         <button
           className="text-button"
           type="button"
           disabled={isEmpty}
           onClick={onClear}
         >
-          Clear cart 
+          Clear cart
         </button>
       </div>
       {isEmpty ? (
         <div className="cart-empty">
-          <span aria-hidden="true">🧾</span>
+          <MenuIcon className="cart-empty__icon" category="Chai" />
           <h3>Your order is empty</h3>
           <p>Tap a menu item to add it here.</p>
         </div>
@@ -63,7 +55,7 @@ export function Cart({
           ))}
         </ul>
       )}
-      <CartSummary subtotal={subtotal} gstRate={gstRate} gstAmount={gstAmount} total={total} isEmpty={isEmpty} onPay={onPay} />
+      <CartSummary total={total} isEmpty={isEmpty} onPay={onPay} />
     </aside>
   );
 }

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { getErrorMessage } from '../../../services/apiClient';
-import { addProduct, clearCart, decreaseQuantity, getCartTotal, getGstAmount, increaseQuantity, removeItem } from '../../cart/cartState';
+import { addProduct, clearCart, decreaseQuantity, getCartTotal, increaseQuantity, removeItem } from '../../cart/cartState';
 import type { CartItem } from '../../cart/types';
 import { Cart } from '../../cart/components/Cart';
 import { categoryApi } from '../../categories/categoryApi';
@@ -42,10 +42,8 @@ export function POSPage() {
   }, []);
 
   const visibleProducts = useMemo(() => selectedCategoryId === ALL_CATEGORIES ? products : products.filter((product) => product.categoryId === selectedCategoryId), [products, selectedCategoryId]);
-  const subtotal = getCartTotal(cartItems);
-  const gstRate = Number(settings?.gstRate ?? 0);
-  const gstAmount = getGstAmount(subtotal, gstRate);
-  const total = subtotal + gstAmount;
+  const selectedCategoryName = categories.find((category) => category.id === selectedCategoryId)?.name ?? 'Full menu';
+  const total = getCartTotal(cartItems);
 
   const handleAddProduct = (product: Product) => setCartItems((items) => addProduct(items, product));
   const handlePay = () => { if (cartItems.length > 0) setIsPaying(true); };
@@ -54,7 +52,7 @@ export function POSPage() {
     ? <p className="pos-message">{isSlow ? 'Starting the server… this can take a minute or two.' : 'Loading menu…'}</p>
     : error
       ? <p className="pos-message admin-error" role="alert">Couldn't load the menu: {error}</p>
-      : <ProductGrid products={visibleProducts} onAddProduct={handleAddProduct} />;
+      : <ProductGrid title={selectedCategoryName} products={visibleProducts} onAddProduct={handleAddProduct} />;
 
-  return <div className="pos-page"><POSHeader /><main className="pos-workspace"><CategoryList categories={categories} selectedCategoryId={selectedCategoryId} onSelect={setSelectedCategoryId} />{menu}<Cart items={cartItems} subtotal={subtotal} gstRate={gstRate} gstAmount={gstAmount} total={total} onIncrease={(id) => setCartItems((items) => increaseQuantity(items, id))} onDecrease={(id) => setCartItems((items) => decreaseQuantity(items, id))} onRemove={(id) => setCartItems((items) => removeItem(items, id))} onClear={() => setCartItems(clearCart())} onPay={handlePay} /></main><PaymentModal isOpen={isPaying} items={cartItems} total={total} gstin={settings?.gstin ?? ''} onPaid={() => setCartItems(clearCart())} onClose={() => setIsPaying(false)} /></div>;
+  return <div className="pos-page"><POSHeader /><main className="pos-workspace"><CategoryList categories={categories} selectedCategoryId={selectedCategoryId} onSelect={setSelectedCategoryId} />{menu}<Cart items={cartItems} total={total} onIncrease={(id) => setCartItems((items) => increaseQuantity(items, id))} onDecrease={(id) => setCartItems((items) => decreaseQuantity(items, id))} onRemove={(id) => setCartItems((items) => removeItem(items, id))} onClear={() => setCartItems(clearCart())} onPay={handlePay} /></main><PaymentModal isOpen={isPaying} items={cartItems} total={total} gstin={settings?.gstin ?? ''} onPaid={() => setCartItems(clearCart())} onClose={() => setIsPaying(false)} /></div>;
 }

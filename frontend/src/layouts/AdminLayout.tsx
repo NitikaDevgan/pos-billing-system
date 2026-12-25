@@ -1,10 +1,11 @@
 import { NavLink, Outlet } from 'react-router-dom';
+import { Brand } from '../components/Brand/Brand';
 import { useAuth } from '../features/auth/AuthContext';
 
 const navItems = [
   { to: '/admin/products', label: 'Products' },
   { to: '/admin/categories', label: 'Categories' },
-  { to: '/admin/settings', label: 'GST Settings' },
+  { to: '/admin/settings', label: 'Bill Settings' },
 ];
 
 export function AdminLayout() {
@@ -13,6 +14,7 @@ export function AdminLayout() {
   return (
     <div className="admin-layout">
       <aside className="admin-sidebar">
+        <Brand />
         <p className="panel-label">Admin</p>
         <nav className="admin-sidebar__nav" aria-label="Admin sections">
           {navItems.map((item) => (

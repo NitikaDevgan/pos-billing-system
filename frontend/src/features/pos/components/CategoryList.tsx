@@ -13,7 +13,7 @@ export function CategoryList({ categories, selectedCategoryId, onSelect }: Categ
 
   return (
     <nav className="category-list" aria-label="Product categories">
-      <p className="panel-label">Categories</p>
+      <p className="panel-label">Menu</p>
       <div className="category-list__buttons">
         {options.map((category) => (
           <button
