@@ -37,7 +37,7 @@ export function CategoryForm({
         maxLength={50}
         onChange={(event) => {
           setName(event.target.value);
-          setError(undefined);
+          setError(undefined); 
         }}
       />
       <label className="checkbox-field">
