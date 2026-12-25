@@ -3,6 +3,7 @@ import { AdminLayout } from '../layouts/AdminLayout';
 import { AppLayout } from '../layouts/AppLayout';
 import { RequireAdmin } from '../features/auth/components/RequireAdmin';
 import { LoginPage } from '../features/auth/pages/LoginPage';
+import { OrderHistoryPage } from '../features/orders/pages/OrderHistoryPage';
 import { CategoryManagementPage } from '../features/categories/pages/CategoryManagementPage';
 import { POSPage } from '../features/pos/pages/POSPage';
 import { ProductManagementPage } from '../features/products/pages/ProductManagementPage';
@@ -22,6 +23,7 @@ export const router = createBrowserRouter([
           { index: true, element: <Navigate to="products" replace /> },
           { path: 'categories', element: <CategoryManagementPage /> },
           { path: 'products', element: <ProductManagementPage /> },
+          { path: 'orders', element: <OrderHistoryPage /> },
           { path: 'settings', element: <SettingsPage /> },
         ],
       },

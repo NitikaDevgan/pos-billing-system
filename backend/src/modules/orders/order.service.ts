@@ -39,5 +39,5 @@ export const orderService = {
     if (!order) throw new AppError('Order not found', 404);
     return order;
   },
-  list: (limit = 50) => orderRepository.findRecent(limit),
+  list: (limit = 50, before?: number) => orderRepository.findRecent(limit, before),
 };

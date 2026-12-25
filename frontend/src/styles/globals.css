@@ -678,3 +678,26 @@ a.button { display: inline-flex; align-items: center; min-height: 2.75rem; text-
   .pos-workspace { grid-template-columns: minmax(0, 1fr); }
   .pos-header__meta { flex-wrap: wrap; }
 }
+
+/* ---------- Order history ---------- */
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.order-history { table-layout: fixed; }
+.order-history th:nth-child(1) { width: 5rem; }
+.order-history th:nth-child(2) { width: 12rem; }
+.order-history th:nth-child(4) { width: 6rem; }
+.order-history th:nth-child(5) { width: 6.5rem; }
+.order-history th:nth-child(6) { width: 9rem; }
+.order-history .button { white-space: nowrap; }
+.order-history td { padding-top: var(--space-2); padding-bottom: var(--space-2); }
+.order-history__bill { font-weight: 800; font-variant-numeric: tabular-nums; }
+.order-history__time { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+.order-history__items { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.order-history__amount { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right !important; }
+.order-history__more { display: flex; justify-content: center; }
+.admin-empty h2 { margin: 0 0 var(--space-2); }
+.pos-header__history { min-height: 2.5rem; padding: var(--space-1) var(--space-4); }
+.payment__history-link { margin-right: auto; }
+@media (max-width: 760px) {
+  .order-history { min-width: 44rem; }
+}

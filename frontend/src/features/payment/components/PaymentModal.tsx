@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { Button } from '../../../components/Button/Button';
 import { Input } from '../../../components/Input/Input';
 import { Modal } from '../../../components/Modal/Modal';
@@ -87,6 +88,7 @@ export function PaymentModal({ isOpen, items, total, gstin, onPaid, onClose }: P
           {error && <p className="admin-error" role="alert">{error}</p>}
           <div className="payment__receipt-preview"><Receipt order={order} gstin={gstin} /></div>
           <div className="admin-form__actions">
+            <Link className="button button--secondary payment__history-link" to="/admin/orders">Order history</Link>
             <Button variant="secondary" onClick={handleClose}>New order</Button>
             <Button autoFocus onClick={handlePrint}>🖨 Print bill</Button>
           </div>

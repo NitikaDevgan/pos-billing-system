@@ -15,6 +15,7 @@ export function POSHeader() {
       <BambooSprig className="pos-header__bamboo pos-header__bamboo--left" />
       <h1 className="pos-header__title"><Brand /></h1>
       <div className="pos-header__meta">
+        <Link className="button button--secondary pos-header__history" to="/admin/orders">History</Link>
         <Link className="pos-header__admin-link" to="/admin">Manage menu</Link>
         <span className="status-pill"><span aria-hidden="true" />Online</span>
         <time dateTime={currentTime.toISOString()}>

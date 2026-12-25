@@ -7,5 +7,5 @@ const orderBody = z.object({
 });
 export const orderCreateSchema = z.object({ body: orderBody, params: z.object({}), query: z.object({}) });
 export const orderGetSchema = z.object({ body: z.unknown().optional(), params: z.object({ id: z.string().uuid() }), query: z.object({}) });
-export const orderListSchema = z.object({ body: z.unknown().optional(), params: z.object({}), query: z.object({ limit: z.coerce.number().int().positive().max(200).optional() }) });
+export const orderListSchema = z.object({ body: z.unknown().optional(), params: z.object({}), query: z.object({ limit: z.coerce.number().int().positive().max(200).optional(), before: z.coerce.number().int().positive().optional() }) });
 export type OrderInput = z.infer<typeof orderBody>;

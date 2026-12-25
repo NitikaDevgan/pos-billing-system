@@ -3,6 +3,7 @@ import { Brand } from '../components/Brand/Brand';
 import { useAuth } from '../features/auth/AuthContext';
 
 const navItems = [
+  { to: '/admin/orders', label: 'Order history' },
   { to: '/admin/products', label: 'Products' },
   { to: '/admin/categories', label: 'Categories' },
   { to: '/admin/settings', label: 'Bill Settings' },
